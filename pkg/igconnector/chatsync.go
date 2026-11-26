@@ -94,6 +94,7 @@ func (ic *IGClient) processMailbox(ctx, retryCtx context.Context, mailbox *slide
 				if err != nil {
 					zerolog.Ctx(ctx).Err(err).Msg("Failed to save user login after mailbox processing")
 				}
+				ic.sendReadyState()
 			} else if ic.Main.Config.ThreadBackfill.Enabled() && ic.LoginMeta.ThreadBackfillCursor == "" {
 				backfilling = true
 				go ic.doChatBackfill(ctx, mailbox.ThreadsByFolder.PageInfo.EndCursor, time.Time{})
@@ -266,4 +267,5 @@ func (ic *IGClient) doChatBackfill(ctx context.Context, cursor string, since tim
 	if err != nil {
 		log.Err(err).Msg("Failed to save user login after chat backfill")
 	}
+	ic.sendReadyState()
 }

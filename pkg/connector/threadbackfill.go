@@ -159,4 +159,5 @@ func (m *MetaClient) markBackfillComplete(ctx context.Context, meta *metaid.User
 	if err := m.UserLogin.Save(ctx); err != nil {
 		zerolog.Ctx(ctx).Err(err).Msg("Failed to save backfill completion state")
 	}
+	m.sendBridgeState(m.metaState)
 }

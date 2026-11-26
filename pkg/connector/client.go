@@ -793,6 +793,10 @@ func (m *MetaClient) FillBridgeState(state status.BridgeState) status.BridgeStat
 		state.Info = maps.Clone(waState.Info)
 	}
 
+	if state.StateEvent == status.StateConnected && m.firstSyncPending() {
+		state.StateEvent = status.StateBackfilling
+	}
+
 	if state.Info == nil {
 		state.Info = make(map[string]any)
 	}

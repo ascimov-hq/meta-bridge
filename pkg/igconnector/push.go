@@ -100,7 +100,7 @@ func (ic *IGClient) UnregisterPushNotifications(ctx context.Context) error {
 		return fmt.Errorf("failed to clear web push state: %w", err)
 	}
 	if ic.webPushStaleReported.Swap(false) && ic.UserLogin.BridgeState.GetPrevUnsent().Error == IGWebPushStale {
-		ic.UserLogin.BridgeState.Send(status.BridgeState{StateEvent: status.StateConnected})
+		ic.sendReadyState()
 	}
 	return nil
 }

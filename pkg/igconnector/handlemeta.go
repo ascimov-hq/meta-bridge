@@ -104,7 +104,7 @@ func (ic *IGClient) handleIGEvent(ctx context.Context, rawEvt slidetypes.ClientE
 		if stale {
 			ic.sendWebPushStaleState()
 		} else {
-			ic.UserLogin.BridgeState.Send(status.BridgeState{StateEvent: status.StateConnected})
+			ic.sendReadyState()
 		}
 		if evt.SubscribedSeqID >= evt.LatestSeqID {
 			ic.catchingUpTo = 0
