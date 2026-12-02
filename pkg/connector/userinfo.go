@@ -47,7 +47,12 @@ const (
 )
 
 func (m *MetaClient) wrapUserInfo(info types.UserInfo) *bridgev2.UserInfo {
+	var identifiers []string
+	if username := info.GetUsername(); username != "" {
+		identifiers = []string{fmt.Sprintf("facebook:%s", username)}
+	}
 	return &bridgev2.UserInfo{
+		Identifiers: identifiers,
 		Name: ptr.Ptr(m.Main.Config.FormatDisplayname(DisplaynameParams{
 			DisplayName: info.GetName(),
 			Username:    info.GetUsername(),
