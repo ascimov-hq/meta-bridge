@@ -26,6 +26,7 @@ import (
 	"github.com/rs/zerolog"
 	"go.mau.fi/util/exerrors"
 	"maunium.net/go/mautrix/bridgev2"
+	"maunium.net/go/mautrix/bridgev2/status"
 
 	"go.mau.fi/mautrix-meta/pkg/instameow/slidetypes"
 	"go.mau.fi/mautrix-meta/pkg/metaid"
@@ -155,6 +156,15 @@ func (ic *IGClient) doChatBackfill(ctx context.Context, cursor string, since tim
 	defer cancel()
 	ic.stopChatBackfill.Store(&cancel)
 	defer ic.stopChatBackfill.Store(nil)
+
+	if !since.IsZero() {
+		ic.UserLogin.BridgeState.Send(status.BridgeState{StateEvent: status.StateBackfilling})
+		defer func() {
+			if ctx.Err() == nil {
+				ic.sendReadyState()
+			}
+		}()
+	}
 
 	log := zerolog.Ctx(ctx).With().Str("action", "chat backfill").Logger()
 	ctx = log.WithContext(ctx)
